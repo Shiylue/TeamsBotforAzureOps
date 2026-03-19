@@ -1,0 +1,67 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "0.1.0",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "packageName": "com.example.azureops",
+  "developer": {
+    "name": "Internal Platform Team",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "name": {
+    "short": "AzureOps Bot",
+    "full": "Azure Operations Teams Bot"
+  },
+  "description": {
+    "short": "Query Azure VM and AKS status from Teams.",
+    "full": "An internal Microsoft Teams bot for Azure VM status, CPU metrics, AKS health, and alert push workflows."
+  },
+  "icons": {
+    "outline": "outline.png",
+    "color": "color.png"
+  },
+  "accentColor": "#005A9C",
+  "bots": [
+    {
+      "botId": "00000000-0000-0000-0000-000000000000",
+      "scopes": ["personal", "team", "groupchat"],
+      "supportsFiles": false,
+      "isNotificationOnly": false,
+      "commandLists": [
+        {
+          "scopes": ["personal", "team", "groupchat"],
+          "commands": [
+            {
+              "title": "scope",
+              "description": "Show the configured Azure subscription and resource group scope."
+            },
+            {
+              "title": "vm list",
+              "description": "List VMs in the configured Azure scope."
+            },
+            {
+              "title": "vm status",
+              "description": "Show status details for a VM."
+            },
+            {
+              "title": "vm cpu",
+              "description": "Show recent CPU metrics for a VM."
+            },
+            {
+              "title": "aks list",
+              "description": "List AKS clusters in the configured scope."
+            },
+            {
+              "title": "aks health",
+              "description": "Show health details for an AKS cluster."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "permissions": ["identity", "messageTeamMembers"],
+  "validDomains": []
+}

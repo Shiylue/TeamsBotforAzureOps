@@ -1,0 +1,35 @@
+[project]
+name = "azureops-teamsbot"
+version = "0.1.0"
+description = "A Microsoft Teams bot for Azure VM and AKS operational queries."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "aiohttp>=3.10.0,<4",
+  "botbuilder-core>=4.16.2,<5",
+  "botbuilder-integration-aiohttp>=4.16.2,<5",
+  "pydantic>=2.8.0,<3",
+  "pydantic-settings>=2.4.0,<3",
+]
+
+[project.optional-dependencies]
+azure = [
+  "azure-identity>=1.18.0,<2",
+  "azure-mgmt-compute>=34.0.0,<35",
+  "azure-mgmt-containerservice>=34.0.0,<35",
+  "azure-mgmt-monitor>=6.0.2,<7",
+  "azure-mgmt-resourcegraph>=8.0.0,<9",
+]
+dev = [
+  "pytest>=8.3.0,<9",
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
